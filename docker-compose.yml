@@ -1,0 +1,18 @@
+services:
+  hf-webui:
+    build: .
+    container_name: hf-webui
+    restart: unless-stopped
+    ports:
+      - "8010:8010"
+    environment:
+      PORT: 8010
+      HF_MODEL_ID: ${HF_MODEL_ID:-distilgpt2}
+      MAX_NEW_TOKENS: ${MAX_NEW_TOKENS:-128}
+      HF_TOKEN: ${HF_TOKEN:-}
+      LMSTUDIO_URL: ${LMSTUDIO_URL:-http://host.docker.internal:40001}
+      LMSTUDIO_BROWSER_URL: ${LMSTUDIO_BROWSER_URL:-http://localhost:40001}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./data/hf_cache:/data/hf_cache
